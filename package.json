@@ -1,0 +1,14 @@
+{
+  "name": "azavi-marketplace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototipo interactivo de AZAVI, marketplace de empaques",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "check": "node --check public/app.js && node --check scripts/serve.mjs && node --check scripts/build.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": { "node": ">=22" }
+}
