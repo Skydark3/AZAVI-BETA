@@ -1,5 +1,7 @@
 # AZAVI · Prototipo de marketplace
 
+> Referencia histórica. La aplicación vigente usa Next.js y React. Consultar [estado](ESTADO-ACTUAL.md), [arquitectura](ARQUITECTURA.md), [roadmap](ROADMAP.md) y [validación](VALIDACION-FASE-1.md). Los comandos y rutas del prototipo que siguen abajo no están vigentes.
+
 Primera versión basada en AZAVI SPRINT.pdf (fase 1 de validación). HTML, CSS y JavaScript sin build. Servir `dist/`.
 
 Incluye seis categorías, ocho productos ilustrativos, búsqueda, filtros, orden, favoritos, comparación de hasta tres productos, perfiles referenciales de proveedores, cotizador con cantidades y acabados, carrito, solicitudes locales y simulación de estados del proveedor. Diseño responsive.

@@ -1,4 +1,16 @@
 node_modules/
+.next/
+*.tsbuildinfo
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+.cache/
+tmp/
+.tmp/
+*.tmp
+*.temp
 dist/
 .env
 .env.*

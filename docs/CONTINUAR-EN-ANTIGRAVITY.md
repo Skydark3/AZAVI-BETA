@@ -1,5 +1,7 @@
 # Continuar AZAVI en Antigravity
 
+> Documento histórico previo a React. Usar README.md y la documentación común: [estado](ESTADO-ACTUAL.md), [arquitectura](ARQUITECTURA.md), [roadmap](ROADMAP.md) y [validación](VALIDACION-FASE-1.md). Las rutas y comandos antiguos que siguen abajo ya no son vigentes; los originales están en `legacy/`.
+
 Abre la carpeta que contiene `package.json`. No hace falta crear un proyecto de framework ni volver a generar el diseño.
 
 ## Contexto para el asistente

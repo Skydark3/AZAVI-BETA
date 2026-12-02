@@ -1,71 +1,59 @@
-# AZAVI · Marketplace de empaques
+﻿# AZAVIPACK · Marketplace de empaques
 
-Proyecto editable para continuar el prototipo de AZAVI desde Antigravity, VS Code u otro editor, y guardarlo en un repositorio propio de GitHub.
+Fase 1: interfaz migrada a Next.js App Router, React y TypeScript. Se conserva la marca visual AZAVI, su CSS, imágenes y funciones de demostración. Sin pagos, cuentas reales, base de datos ni comunicaciones a proveedores.
 
-## Ejecutar en tu PC
+## Ejecutar
 
-Requisitos: Node.js 22 o superior con npm y, para subir el código, Git.
+Node.js 22 o superior y npm. Desde la raíz:
 
-1. Extrae el ZIP. Abre la carpeta `azavi-marketplace` que contiene este `package.json` como proyecto en Antigravity.
-2. Abre una terminal dentro de esa carpeta.
-3. Comprueba `node -v` y `npm -v`.
-4. Ejecuta:
-
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-5. Abre http://localhost:5173 en tu navegador.
-6. Edita, guarda y recarga el navegador para ver cambios. Detén el servidor con Ctrl+C.
+Abrir http://localhost:3000. Si PowerShell bloquea `npm.ps1`, usar `npm.cmd` en todos los comandos; no hace falta cambiar políticas de ejecución.
 
-No necesitas ejecutar `npm install`: esta versión no tiene dependencias externas de npm. Si PowerShell bloquea `npm.ps1`, usa `npm.cmd run dev` o una terminal CMD; no es necesario cambiar la política de ejecución.
+```sh
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm start
+```
+
+Pruebas de navegador sobre el build de producción:
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
+
+Playwright inicia y detiene su servidor si el puerto 3000 está libre. Cerrar otros servidores para asegurar que se prueba el build actual.
+
+## Fuente común para Codex y Claude
+
+- [Estado actual](docs/ESTADO-ACTUAL.md): implementado, simulado y pendiente.
+- [Arquitectura](docs/ARQUITECTURA.md): módulos y reglas futuras.
+- [Roadmap](docs/ROADMAP.md): fases y decisiones comerciales.
+- [Validación Fase 1](docs/VALIDACION-FASE-1.md): comprobaciones, límites y revisión.
 
 ## Dónde editar
 
-| Archivo | Contenido |
+| Ruta | Responsabilidad |
 | --- | --- |
-| `public/index.html` | Estructura, secciones y textos de la tienda |
-| `public/style.css` | Colores, tipografías y diseño responsive |
-| `public/app.js` | Catálogo, proveedores, filtros, cotizador y solicitudes |
-| `public/assets/` | Imágenes incluidas en el proyecto |
-| `scripts/serve.mjs` | Servidor para desarrollo local |
-| `scripts/build.mjs` | Copia los archivos a `dist/` para publicar |
-| `docs/PROTOTIPO-ORIGINAL.md` | Contexto y validaciones de la versión original |
-| `docs/GITHUB.md` | Pasos para crear el repositorio del equipo |
-| `docs/CONTINUAR-EN-ANTIGRAVITY.md` | Contexto y tareas para continuar con el asistente |
+| `app/` | App Router, layout y composición en servidor |
+| `components/StaticSections.tsx` | Portada, beneficios, banners, pasos y pie en servidor |
+| `components/Catalog.tsx` | Cabecera, categorías, filtros, tarjetas y proveedores interactivos |
+| `components/StoreProvider.tsx` | Estado React y sincronización con localStorage |
+| `components/*Dialogs.tsx`, `QuoteForm.tsx` | Comparación, cotizador, solicitudes y perfiles demo |
+| `modules/catalog/` | Datos tipados, búsqueda y cálculos |
+| `modules/requests/` | Tipos demo y validación de persistencia |
+| `public/style.css`, `public/assets/` | CSS e imágenes originales |
+| `tests/` | Pruebas de lógica y navegador |
+| `legacy/` | Fuentes históricas, fuera de la aplicación servida |
 
-Los archivos de `public/` mantienen el código y las imágenes de la primera versión publicada. No se ha migrado a React, Next.js o Angular.
+Los datos locales dependen del navegador y del origen. Para recuperar datos de una versión anterior debe usarse el mismo protocolo, host y puerto. Por ejemplo, `npm run dev -- --port 5173` si ese era el origen anterior. `localhost` y `127.0.0.1` no comparten almacenamiento. Se mantienen `azavi_cart`, `azavi_favorites`, `azavi_orders` y `azavi_profile`.
 
-## Comprobar y preparar una publicación
+Las tipografías siguen cargándose desde Google Fonts, con alternativas locales. Las referencias de imagen solo se previsualizan; no se suben ni se guardan. Usar datos ficticios.
 
-```bash
-npm run check
-npm run build
-```
-
-`check` verifica sintaxis JavaScript; no sustituye las pruebas funcionales en el navegador. `build` copia `public/` a `dist/`. Edita siempre `public/`: el siguiente build reemplaza `dist/`.
-
-En un hosting estático, el directorio de publicación sería `dist`. Subir el código a GitHub no publica automáticamente la web.
-
-## Funciones de esta versión
-
-- Catálogo de ocho empaques y seis categorías.
-- Búsqueda, filtros, orden y favoritos.
-- Comparación de hasta tres productos.
-- Cotizador por cantidad y acabado.
-- Carrito de solicitudes y formulario de demostración.
-- Perfiles locales de emprendedor y proveedor.
-- Panel para simular cotización, aceptación, producción y entrega.
-- Diseño adaptable a escritorio y móvil.
-
-## Alcance actual
-
-Es un prototipo frontend. Productos, precios, proveedores e imágenes son referenciales. No hay autenticación real, base de datos compartida, cobros, correos, inventario real ni envío de pedidos. Los datos de prueba se guardan en `localStorage`, por navegador y origen; no pasan del sitio alojado a localhost ni se comparten entre integrantes del equipo. Las imágenes de referencia cargadas por el usuario solo se previsualizan.
-
-Las imágenes están incluidas. Las tipografías se cargan desde Google Fonts; sin conexión se utiliza la tipografía alternativa. La pantalla de acceso de ChatGPT pertenece al alojamiento en Sites y no forma parte del código exportado; en localhost abre directamente la demo.
-
-Este proyecto es una copia independiente. Los cambios en Antigravity/GitHub no actualizan automáticamente el sitio original, y los cambios en Sites no actualizan este repositorio.
-
-## Antes de operar con clientes
-
-La siguiente fase requiere definir e implementar cuentas y permisos, base de datos, catálogo real administrable, separación de solicitudes por proveedor, cotizaciones confirmadas, comunicaciones y el proceso comercial. Mantener las funciones como demostración hasta completar esas integraciones.
+No se publicó ni se hizo push. El antiguo `dist/` ya no representa la aplicación actual; la salida vigente de Next.js es `.next/`.

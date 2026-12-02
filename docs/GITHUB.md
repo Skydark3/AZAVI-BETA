@@ -1,5 +1,7 @@
 # Subir AZAVI al GitHub del equipo
 
+> Guía histórica del ZIP original; este proyecto ya tiene repositorio Git. Consultar primero README.md y [ESTADO-ACTUAL.md](ESTADO-ACTUAL.md). La Fase 1 no incluye publicar ni hacer push.
+
 El ZIP no contiene `.git`, credenciales, el remoto de Sites ni la configuración del alojamiento original. Está preparado para comenzar un repositorio independiente.
 
 ## 1. Crea un repositorio vacío
