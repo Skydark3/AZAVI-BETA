@@ -30,6 +30,25 @@ test("buscar pizza encuentra los dos productos y admite acentos", () => {
     0,
   );
 });
+test("precio máximo por unidad, solo o combinado con otros filtros", () => {
+  const base = {
+    category: "all",
+    filter: "all",
+    search: "",
+    supplier: null,
+    sort: "price-asc",
+  };
+  assert.deepEqual(
+    selectProducts({ ...base, maxPrice: 1.8 }, []).map((p) => p.id),
+    [4, 3, 1],
+  );
+  assert.equal(selectProducts({ ...base, maxPrice: null }, []).length, 8);
+  assert.equal(selectProducts({ ...base, maxPrice: 0.5 }, []).length, 0);
+  assert.deepEqual(
+    selectProducts({ ...base, maxPrice: 2.4, supplier: 1 }, []).map((p) => p.id),
+    [4, 1, 7],
+  );
+});
 test("filtros combinados, favoritos y orden por precio", () => {
   const f = {
     category: "pizza",

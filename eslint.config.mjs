@@ -4,6 +4,6 @@ import ts from "eslint-config-next/typescript";
 export default defineConfig([
   ...next,
   ...ts,
-  globalIgnores([".next/**", "dist/**", "legacy/**"]),
+  globalIgnores([".next/**", "dist/**", "legacy/**", "materiales/**"]),
   { rules: { "@next/next/no-img-element": "off" } },
 ]);

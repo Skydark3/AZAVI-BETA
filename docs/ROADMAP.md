@@ -10,6 +10,12 @@ Todo sigue siendo una demostración local. El cierre no implica preparación com
 
 ## Fase 2 · Identidad y proveedores (pendiente)
 
+### Fase 2A · Auth y perfil privado (implementación preparada, no cerrada)
+
+Preparados clientes SSR/navegador, Proxy/cookies, rutas y formularios de Auth, cuenta privada y migración de profiles con RLS y privilegios por columna. La migración se probó en PostgreSQL local, no se aplicó al proyecto remoto. Auth remoto responde y mantiene confirmación de correo, pero faltan el esquema remoto, configuración de URLs/plantillas y pruebas reales de registro, confirmación, recuperación, sesiones y aislamiento de dos cuentas. Ver CONFIGURACION-SUPABASE-2A.md y VALIDACION-FASE-2A.md.
+
+### Fase 2B · Empresas y proveedores (pendiente)
+
 Supabase Auth, PostgreSQL, roles y autorización en servidor. Separar productos y solicitudes por proveedor e impedir autoasignación de administrador. Incorporar catálogo real sin convertir datos demo en registros comerciales.
 
 ## Fase 3 · Solicitudes y archivos (pendiente)

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>AZAVI · Dirección de arte (muestra)</title>
+<meta name="theme-color" content="#C25E11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Quicksand:wght@500..700&display=swap">
+<script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
+<style>
+/* ===================== Tokens: dirección "Pliegue" ===================== */
+:root{
+  /* Color: identidad (logo AZAVI.png) */
+  --brand:#C25E11;          /* naranja del logo */
+  --brand-press:#A5500E;    /* hover del botón y texto naranja pequeño */
+  --brand-soft:#F8ECE2;     /* fondos de etiquetas y filtros */
+  --brand-on-dark:#D48E58;  /* naranja para texto sobre tinta */
+  --cta:#B85910;            /* botón: un paso más profundo que el logo, letra blanca AA */
+  --cta-ink:#FFFFFF;
+  --cta-hover:#A5500E;
+  --cream:#FEE0B0;          /* letras del logo */
+  --ink:#22160E;            /* tinta cálida */
+  --bg:#FBF6EE;             /* papel */
+  --surface:#FFFFFF;
+  --well:#F3ECE2;           /* fondo de fotos de producto */
+  --line:#E9DDCB;
+  --muted:#6B5A4C;
+  --field:#8C7A6A;
+  --error:#B3261E;
+  /* Tipografía */
+  --font-display:"Quicksand",system-ui,sans-serif;
+  --font-body:"DM Sans",system-ui,sans-serif;
+  /* Forma: terminaciones redondas del logo */
+  --r-xl:28px; --r-lg:20px; --r-md:14px; --r-sm:10px; --r-pill:999px;
+  --troquel:2.5px;
+  --sombra:0 16px 30px -20px rgba(150,70,12,.5);
+  /* Movimiento: cálido y con oficio */
+  --ease:cubic-bezier(.25,1,.5,1);
+  --ease-io:cubic-bezier(.76,0,.24,1);
+  --ease-pop:cubic-bezier(.34,1.4,.64,1);
+  --dur:.95s; --dist:26px; --t-hover:.35s;
+  /* Espacio */
+  --gutter:clamp(18px,4.5vw,56px);
+  --maxw:1280px;
+  --section-y:clamp(56px,9vw,112px);
+}
+
+/* ===================== Base ===================== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;margin:0}
+p{margin:0}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pico{width:14px;height:11px;color:var(--brand);flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.envoltura{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
+
+/* Lenis 1.3.11 */
+html.lenis,html.lenis body{height:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+
+/* ===================== INICIO Aviso de muestra ===================== */
+.aviso{background:var(--ink);color:var(--cream);font-size:12px;letter-spacing:.06em;text-align:center;padding:6px 12px;white-space:nowrap}
+/* ===================== FIN Aviso de muestra ===================== */
+
+/* ===================== INICIO Navegación ===================== */
+.nav{position:relative;z-index:5;border-bottom:1px solid var(--line);background:var(--bg)}
+.nav__in{max-width:var(--maxw);margin:0 auto;padding:10px var(--gutter);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px 20px}
+.nav__logo{color:var(--brand);display:inline-flex;padding:8px 0}
+.logo{height:18px;width:auto;fill:currentColor}
+.buscar{grid-column:1/-1;grid-row:2;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);padding:0 6px 0 16px;height:48px;color:var(--muted)}
+.buscar input{border:0;background:transparent;outline:none;flex:1;min-width:0;font-size:15px;color:var(--ink)}
+.buscar input::placeholder{color:var(--muted)}
+.buscar button{border:0;background:var(--ink);color:var(--bg);border-radius:var(--r-pill);height:36px;padding:0 16px;font-weight:600;font-size:14px}
+.nav__acciones{grid-column:3;display:flex;align-items:center;gap:2px}
+.nav__vende{display:none;font-weight:600;font-size:14px;padding:10px 12px;white-space:nowrap}
+.nav__icono{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r-pill);border:0;background:transparent;position:relative}
+.nav__icono:hover{background:var(--brand-soft)}
+.nav__cuenta{position:absolute;top:6px;right:5px;min-width:17px;height:17px;border-radius:9px;background:var(--cta);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+@media (min-width:900px){
+  .nav__in{grid-template-columns:auto minmax(0,560px) 1fr;gap:28px;padding-block:14px}
+  .buscar{grid-column:2;grid-row:1}
+  .nav__acciones{justify-content:flex-end}
+  .nav__vende{display:inline-block}
+}
+/* ===================== FIN Navegación ===================== */
+
+/* ===================== INICIO Portada ===================== */
+.portada{position:relative;max-width:var(--maxw);margin:0 auto;padding:clamp(22px,4vw,48px) var(--gutter) clamp(36px,5vw,64px);
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"texto" "acciones" "caja" "notas";row-gap:24px}
+.portada > *{position:relative;z-index:1}
+.portada__texto{grid-area:texto}
+.ceja{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.portada__titulo{font-size:clamp(36px,10.4vw,64px);line-height:.98;letter-spacing:-.012em;text-transform:uppercase;margin:16px 0 18px}
+.linea{display:block;overflow:hidden;padding:.12em .1em .1em 0;margin:-.12em -.1em -.1em 0}
+.linea-in{display:block}
+.acento{color:var(--brand)}
+.portada__intro{font-size:17px;line-height:1.55;color:var(--muted);max-width:34ch}
+.portada__acciones{grid-area:acciones;display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.portada__notas{grid-area:notas;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 24px;font-size:14px;color:var(--muted)}
+.portada__notas li{display:flex;align-items:center;gap:8px}
+
+/* Botón principal y enlace secundario */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 26px;border:0;border-radius:var(--r-pill);font-weight:600;font-size:16px;line-height:1.2;text-align:center}
+.btn--cta{background:var(--cta);color:var(--cta-ink);box-shadow:var(--sombra);transition:background-color var(--t-hover) var(--ease),scale .15s var(--ease)}
+.btn--cta .ico{width:20px;height:20px;transition:translate var(--t-hover) var(--ease)}
+@media (hover:hover){.btn--cta:hover{background:var(--cta-hover)}.btn--cta:hover .ico{translate:4px 0}}
+.btn--cta:active{scale:.97}
+.enlace{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;text-decoration:underline;text-decoration-style:dashed;text-decoration-color:transparent;text-underline-offset:6px;text-decoration-thickness:2px;transition:text-decoration-color var(--t-hover) var(--ease)}
+.enlace:hover{text-decoration-color:var(--brand)}
+@media (max-width:599px){.portada .btn--cta{width:100%}}
+
+/* La caja: foto protagonista con solapas, cinta y troquel */
+.caja{grid-area:caja;margin-top:30px}
+.caja__marco{position:relative;aspect-ratio:4/3.3;border-radius:var(--r-xl);overflow:hidden;background:var(--well)}
+.caja__marco img{width:100%;height:100%;object-fit:cover;object-position:64% 62%}
+.caja__troquel{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);max-width:none;overflow:visible;pointer-events:none;z-index:0}
+.caja__troquel rect{x:1.25px;y:1.25px;width:calc(100% - 2.5px);height:calc(100% - 2.5px);rx:38px;fill:none}
+.troq{stroke:var(--brand);stroke-width:var(--troquel);stroke-dasharray:10 9;stroke-linecap:round}
+.troq-mascara{stroke:#fff;stroke-width:9}
+.caja__solapas{position:absolute;inset:0;perspective:950px;display:none;pointer-events:none;z-index:2}
+.js .caja__solapas{display:block;animation:rescateOculta 0s 5s forwards}
+.solapa{position:absolute;overflow:hidden;will-change:transform}
+.solapa--izq,.solapa--der{top:0;height:100%;width:50%;z-index:3}
+.solapa--izq{left:0;transform-origin:0 50%;border-radius:var(--r-xl) 0 0 var(--r-xl);background:linear-gradient(90deg,#B4550E 0%,#C25E11 55%,#C96718 100%)}
+.solapa--der{right:0;transform-origin:100% 50%;border-radius:0 var(--r-xl) var(--r-xl) 0;background:linear-gradient(270deg,#B4550E 0%,#C25E11 55%,#C96718 100%)}
+.solapa--arriba,.solapa--abajo{left:0;width:100%;height:46%;z-index:2;background:linear-gradient(180deg,#A5500E,#B25810)}
+.solapa--arriba{top:0;transform-origin:50% 0;border-radius:var(--r-xl) var(--r-xl) 0 0}
+.solapa--abajo{bottom:0;transform-origin:50% 100%;border-radius:0 0 var(--r-xl) var(--r-xl);background:linear-gradient(0deg,#A5500E,#B25810)}
+.cinta{position:absolute;top:0;bottom:0;width:56px;height:100%}
+.solapa--izq .cinta{right:0;translate:50% 0}
+.solapa--der .cinta{left:0;translate:-50% 0}
+.caja__corte{position:absolute;left:50%;top:0;bottom:0;width:0;border-left:2px dashed var(--ink);translate:-1px 0;transform-origin:50% 0;transform:scaleY(0);z-index:4}
+.etiqueta{position:absolute;left:14px;bottom:14px;z-index:3;display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:var(--r-sm);padding:10px 14px 10px 12px;font-size:13px;line-height:1.3;box-shadow:var(--sombra);rotate:-2deg;max-width:calc(100% - 28px)}
+.etiqueta b{font-weight:600}
+
+/* Camino de troquel que lleva al botón */
+.camino{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible;pointer-events:none;z-index:0;display:none}
+.js .camino{display:block}
+.camino__linea{fill:none;stroke:var(--brand);stroke-width:var(--troquel);stroke-dasharray:10 9;stroke-linecap:round}
+.camino__mascara{fill:none;stroke:#fff;stroke-width:9}
+.camino__pico{fill:none;stroke:var(--brand);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+@media (min-width:900px){
+  .portada{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-areas:"texto caja" "acciones caja" "notas caja";
+    column-gap:clamp(40px,5vw,80px);row-gap:28px;align-items:center;min-height:min(720px,calc(100svh - 110px))}
+  .portada__texto{align-self:end}
+  .portada__titulo{font-size:clamp(42px,4.2vw,68px)}
+  .portada__notas{align-self:start;margin-top:26px}
+  .caja{margin-top:0;align-self:center}
+  .caja__marco{aspect-ratio:1/0.94}
+  .etiqueta{left:-22px;top:34px;bottom:auto}
+}
+
+/* Estados ocultos solo con JS, con rescate por tiempo */
+.js .linea-in{transform:translateY(130%);animation:rescateLinea 0s 4s forwards}
+.js [data-hero-in],.js .nav,.js .etiqueta,.js .camino__pico{visibility:hidden;animation:rescateVisible 0s 4s forwards}
+.js .troq-mascara,.js .camino__mascara{stroke-dasharray:0 100000;animation:rescateTrazo 0s 4s forwards}
+.js.listo .linea-in,.js.listo [data-hero-in],.js.listo .nav,.js.listo .etiqueta,.js.listo .camino__pico,
+.js.listo .troq-mascara,.js.listo .camino__mascara,.js.listo .caja__solapas{animation:none}
+@keyframes rescateLinea{to{transform:none}}
+@keyframes rescateVisible{to{visibility:visible}}
+@keyframes rescateTrazo{to{stroke-dasharray:none}}
+@keyframes rescateOculta{to{visibility:hidden}}
+/* ===================== FIN Portada ===================== */
+
+/* ===================== INICIO Controles de la muestra ===================== */
+.controles{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter) 8px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.btn-ver{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:var(--r-pill);background:transparent;font-weight:600;font-size:14px}
+.btn-ver:hover{background:var(--ink);color:var(--bg)}
+.controles p{font-size:14px;color:var(--muted);max-width:60ch}
+/* ===================== FIN Controles de la muestra ===================== */
+
+/* ===================== INICIO Hoja ===================== */
+.bloque{padding-block:var(--section-y) 0}
+.bloque__cabeza{display:grid;gap:14px;margin-bottom:clamp(26px,4vw,44px);max-width:760px}
+.h2{font-size:clamp(28px,6.2vw,46px);line-height:1.08;letter-spacing:-.01em}
+.linea-mask,.palabra-mask{padding:.15em .12em .15em 0;margin:-.15em -.12em -.15em 0}
+.texto-apoyo{color:var(--muted);font-size:16px;max-width:56ch}
+
+/* Colores */
+.proporcion{display:flex;height:26px;border-radius:var(--r-pill);overflow:hidden;border:1px solid var(--line);margin-bottom:10px}
+.proporcion span{display:block;height:100%}
+.nota{font-size:14px;color:var(--muted);margin-bottom:26px}
+.paleta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.color{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:8px 8px 14px;display:grid;gap:10px;align-content:start}
+.color__chip{height:76px;border-radius:var(--r-md)}
+.color__chip--borde{box-shadow:inset 0 0 0 1px var(--line)}
+.color h3{font-family:var(--font-body);font-size:15px;font-weight:600;padding-inline:6px}
+.color code{font-family:var(--font-body);font-size:13px;color:var(--muted);font-weight:500;display:block}
+.color p{font-size:13.5px;line-height:1.45;color:var(--muted);padding-inline:6px}
+@media (min-width:760px){.paleta{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Letras */
+.letras{display:grid;gap:16px}
+.letra{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:clamp(20px,3.5vw,36px);display:grid;gap:14px}
+.letra__nombre{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.letra__grande{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:clamp(30px,7vw,56px);line-height:.98;letter-spacing:-.012em}
+.letra__h2{font-family:var(--font-display);font-weight:700;font-size:clamp(22px,4.6vw,32px);line-height:1.12}
+.letra__parrafo{font-size:17px;line-height:1.6;max-width:52ch}
+.letra__signos{font-size:15px;color:var(--muted)}
+@media (min-width:900px){.letras{grid-template-columns:1.25fr 1fr}}
+
+/* Elementos */
+.elementos{display:grid;gap:14px}
+.elemento{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:14px 16px 14px 14px}
+.elemento__dibujo{height:118px;border-radius:var(--r-lg);background:var(--brand-soft);display:grid;place-items:center;overflow:hidden;position:relative}
+.elemento h3{font-size:19px;line-height:1.2;margin-bottom:6px}
+.elemento p{font-size:14.5px;line-height:1.5;color:var(--muted);margin-bottom:8px}
+.btn-mini{border:0;background:transparent;padding:10px 0;min-height:44px;font-weight:600;font-size:14px;color:var(--brand-press);display:inline-flex;align-items:center;gap:8px}
+.btn-mini:hover{text-decoration:underline;text-underline-offset:4px}
+.dl{width:96px}
+.dl-corte{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
+.dl-pliegue{fill:none;stroke:var(--brand);stroke-width:2;stroke-dasharray:5 5;stroke-linecap:round}
+.pv-dibujo{display:flex;gap:10px;align-items:center}
+.pv{width:40px;height:34px;fill:none;stroke:var(--brand);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.zz-dibujo{width:100px;overflow:visible}
+.zz{fill:none;stroke:var(--brand);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.zz-punto{fill:var(--ink)}
+.cinta-demo{width:150px;height:40px;rotate:-3deg;filter:drop-shadow(0 6px 10px rgba(120,58,12,.18))}
+@media (min-width:900px){.elementos{grid-template-columns:repeat(2,minmax(0,1fr))}.elemento{grid-template-columns:150px minmax(0,1fr)}.elemento__dibujo{height:150px}}
+
+/* Botón y tarjeta */
+.piezas{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.piezas>*{min-width:0}
+.piezas__fila{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin-inline:-2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:42px;padding:0 18px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:500;display:inline-flex;align-items:center}
+.chip:hover{border-color:var(--field)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tarjetas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px}
+.tarjeta{background:var(--surface);border-radius:var(--r-lg);padding:8px;display:grid;gap:10px;box-shadow:0 1px 0 var(--line);transition:translate var(--t-hover) var(--ease),box-shadow var(--t-hover) var(--ease)}
+@media (hover:hover){.tarjeta:hover{translate:0 -4px;box-shadow:var(--sombra)}.tarjeta:hover .tarjeta__foto img{scale:1.04}}
+.tarjeta__foto{position:relative;border-radius:var(--r-md);background:var(--well);overflow:hidden;aspect-ratio:1}
+.tarjeta__foto img{width:100%;height:100%;object-fit:cover;transition:scale .6s var(--ease)}
+.tarjeta__fav{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:var(--r-pill);border:0;background:var(--surface);display:grid;place-items:center;color:var(--ink)}
+.tarjeta__fav .ico{width:19px;height:19px}
+.cinta-etiqueta{position:absolute;left:-2px;bottom:12px;white-space:nowrap;background:var(--cream);color:var(--ink);font-size:11.5px;font-weight:600;padding:5px 14px 5px 12px;rotate:-3deg;
+  clip-path:polygon(0 0,100% 0,calc(100% - 6px) 25%,100% 50%,calc(100% - 6px) 75%,100% 100%,0 100%,6px 75%,0 50%,6px 25%)}
+.tarjeta__info{padding:0 6px 6px;display:grid;gap:4px}
+.tarjeta__prov{font-size:12.5px;color:var(--muted)}
+.tarjeta h3{font-family:var(--font-body);font-size:15px;font-weight:600;line-height:1.3}
+.tarjeta__pie{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.precio{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap;border:1.5px solid var(--brand-press);color:var(--brand-press);border-radius:var(--r-pill);padding:5px 12px;font-weight:700;font-size:14px}
+.precio small{font-weight:500;font-size:12px}
+.tarjeta__cotizar{width:44px;height:44px;flex:none;border:0;border-radius:var(--r-pill);background:var(--cta);color:#fff;display:grid;place-items:center;transition:background-color var(--t-hover) var(--ease),scale .15s var(--ease)}
+.tarjeta__cotizar:hover{background:var(--cta-hover)}
+.tarjeta__cotizar:active{scale:.94}
+.tarjeta__cotizar .ico{width:19px;height:19px}
+.demo{font-size:13px;color:var(--muted)}
+@media (max-width:420px){.precio{padding:4px 10px;font-size:13px}.precio small{font-size:11px}.tarjeta__cotizar{width:40px;height:40px}.tarjeta h3{font-size:14px}}
+@media (min-width:900px){.piezas{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:40px}}
+
+/* Pie */
+.pie{margin-top:var(--section-y);background:var(--ink);color:var(--cream);position:relative}
+.pie__zz{position:absolute;left:0;right:0;top:-1px;height:14px;background:var(--bg);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/28px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/28px 100%}
+.pie__in{max-width:var(--maxw);margin:0 auto;padding:56px var(--gutter) 40px;display:grid;gap:16px}
+.pie .logo{height:34px;color:var(--cream)}
+.pie p{color:var(--cream);font-size:15px}
+.pie small{color:var(--brand-on-dark);font-size:13px}
+/* ===================== FIN Hoja ===================== */
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .js .linea-in{transform:none}
+  .js [data-hero-in],.js .nav,.js .etiqueta,.js .camino__pico{visibility:visible}
+  .js .troq-mascara,.js .camino__mascara{stroke-dasharray:none}
+  .js .caja__solapas{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Sprite: logo AZAVI vectorizado desde AZAVI.png (una pieza por letra), íconos y pico -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="l-a1"><path fill-rule="evenodd" d="M 108.8 10 C 104.1 11.4, 99.4 14.8, 96.7 18.8 C 95.2 20.9, 75.1 64.6, 51.9 115.9 C 5.6 218.4, 6.3 216.8, 11.2 223.9 C 14.6 228.9, 17.9 231, 23.5 231.6 C 33.3 232.8, 40.5 228.8, 45.2 219.6 C 46.4 217.4, 50.8 207.4, 55.1 197.5 L 62.9 179.5 115.5 179.5 L 168.1 179.5 176.4 198.5 C 186.8 222.3, 187.1 223, 191.4 226.8 C 197.9 232.5, 209.4 233.4, 216.7 228.9 C 220.9 226.3, 223.5 219.6, 222.6 213.9 C 222.2 211.6, 203.7 169.4, 181.3 120.1 C 137.1 22.5, 136.9 22, 133.3 17.1 C 128.5 10.8, 117.2 7.5, 108.8 10 M 96.5 100.2 C 86 125, 77.3 145.7, 77.2 146.2 C 77 146.6, 94.2 147, 115.5 147 C 146.1 147, 154.1 146.7, 153.7 145.8 C 153.5 145.1, 145 125.2, 135 101.5 C 125 77.8, 116.5 57.7, 116.1 56.8 C 115.7 55.7, 108.9 70.8, 96.5 100.2"/></g>
+    <g id="l-z"><path d="M 251.9 12 C 243.1 13.5, 238.9 18.6, 238.8 27.9 C 238.8 35.7, 241 40.2, 246.5 43.3 C 247.9 44.2, 264 44.6, 301.6 45 L 354.8 45.5 299.9 120 C 269.7 160.9, 243.8 196.9, 242.4 199.9 C 236.8 211.6, 240 223.5, 249.9 227.6 C 254.9 229.7, 396.8 229.7, 400.8 227.6 C 407.5 224.1, 410.8 216.4, 408.9 208.2 C 407.6 202.3, 406.1 200.1, 401.8 197.9 C 398.3 196.1, 395.3 196, 343.1 196 L 288.1 196 343 121.8 C 373.2 80.9, 399.1 45, 400.6 42 C 402.3 38.6, 403.4 34.4, 403.7 30.5 C 404.2 22.8, 401.5 17.7, 395 14 L 390.5 11.5 323.5 11.3 C 286.6 11.3, 254.4 11.5, 251.9 12"/></g>
+    <g id="l-a2"><path fill-rule="evenodd" d="M 516.6 10.5 C 511.3 12.4, 505.7 18.1, 502.2 25.4 C 494.2 41.6, 419.8 207.6, 418.8 211.3 C 415.6 223.3, 424.9 233.2, 438 231.7 C 449 230.4, 452.2 226.3, 464.1 198.2 L 472.2 179 524.8 179.2 L 577.4 179.5 585 197 C 596.8 224.5, 599.7 228.8, 608.3 231.1 C 613.4 232.5, 621.7 231.5, 625.6 229.1 C 631.2 225.7, 633.4 217.4, 630.8 209.9 C 627.8 200.9, 545.6 21.1, 543.2 18 C 537.2 10.4, 525.8 7.2, 516.6 10.5 M 505.3 101.2 L 486.3 146.5 524.3 146.8 C 545.2 146.9, 562.5 146.8, 562.7 146.6 C 563.2 146.2, 526.2 58.1, 525 56.7 C 524.7 56.3, 515.8 76.3, 505.3 101.2"/></g>
+    <g id="l-v"><path d="M 638.5 9.9 C 628.5 12.3, 623.3 21, 625.8 30.7 C 626.5 33.1, 645.6 76.7, 668.2 127.7 C 706.2 213.1, 709.9 220.9, 714 225.1 C 724.8 235.9, 742.3 234, 750.5 221 C 752.8 217.4, 832.7 38.4, 834.9 32.1 C 838.6 21, 832.7 11.1, 821.2 9.4 C 811.2 7.9, 802.8 12.9, 797.7 23.3 C 796.4 26.2, 781 61.8, 763.5 102.5 C 746 143.2, 731.6 176.6, 731.5 176.8 C 731.4 176.9, 717 143.8, 699.5 103.3 C 664.4 21.9, 662.5 17.7, 658.3 13.9 C 653.5 9.5, 646.4 8, 638.5 9.9"/></g>
+    <g id="l-i"><path d="M 876 10.2 C 871.7 11.4, 867.2 15.4, 865.4 19.7 C 864.2 22.4, 864 39.8, 864 120.3 L 864 217.6 866.3 222 C 869 227.5, 873.5 230.6, 880 231.5 C 889.8 232.8, 897.6 229.3, 901.7 221.7 C 903.4 218.7, 903.5 212, 903.8 123.5 C 904 58.7, 903.7 26.9, 903 23.4 C 900.7 12.2, 889 6.5, 876 10.2"/></g>
+    <g id="l-todo"><use href="#l-a1"/><use href="#l-z"/><use href="#l-a2"/><use href="#l-v"/><use href="#l-i"/></g>
+    <!-- Cinta de embalaje: el logo repetido -->
+    <pattern id="cinta-v" width="56" height="170" patternUnits="userSpaceOnUse">
+      <rect width="56" height="170" fill="#FEE0B0"/>
+      <g transform="translate(11,150) rotate(-90) scale(0.14)" fill="#C25E11"><use href="#l-todo"/></g>
+    </pattern>
+    <pattern id="cinta-h" width="150" height="40" patternUnits="userSpaceOnUse">
+      <rect width="150" height="40" fill="#FEE0B0"/>
+      <g transform="translate(11,3) scale(0.14)" fill="#C25E11"><use href="#l-todo"/></g>
+    </pattern>
+  </defs>
+  <symbol id="pico" viewBox="0 0 20 16"><path d="M3.5 12.5 10 3.5l6.5 9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-usuario" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-corazon" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-bolsa" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-repetir" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4h4"/></symbol>
+</svg>
+
+<p class="aviso">Muestra de diseño · no se publica</p>
+
+<!-- ===================== INICIO Navegación ===================== -->
+<header class="nav" data-pieza>
+  <div class="nav__in">
+    <a class="nav__logo" href="#" aria-label="AZAVI, inicio">
+      <svg class="logo" viewBox="0 0 912 240" aria-hidden="true" focusable="false"><use href="#l-todo"/></svg>
+    </a>
+    <form class="buscar" role="search" onsubmit="return false">
+      <svg class="ico" aria-hidden="true"><use href="#i-buscar"/></svg>
+      <label class="sr" for="q">Buscar empaques o proveedores</label>
+      <input id="q" type="search" placeholder="¿Qué empaque necesita tu negocio?" autocomplete="off">
+      <button type="submit">Buscar</button>
+    </form>
+    <div class="nav__acciones">
+      <a class="nav__vende" href="#">Vende en Azavi</a>
+      <button class="nav__icono" type="button" aria-label="Mi cuenta"><svg class="ico" aria-hidden="true"><use href="#i-usuario"/></svg></button>
+      <button class="nav__icono" type="button" aria-label="Favoritos"><svg class="ico" aria-hidden="true"><use href="#i-corazon"/></svg></button>
+      <button class="nav__icono" type="button" aria-label="Carrito de cotizaciones, 2 productos"><svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg><span class="nav__cuenta" aria-hidden="true">2</span></button>
+    </div>
+  </div>
+</header>
+<!-- ===================== FIN Navegación ===================== -->
+
+<!-- ===================== INICIO Portada ===================== -->
+<section class="portada" data-portada aria-labelledby="titulo-portada">
+  <svg class="camino" aria-hidden="true" focusable="false">
+    <defs><mask id="m-camino" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="8000" height="8000"><path class="camino__mascara"/></mask></defs>
+    <path class="camino__linea" mask="url(#m-camino)"/>
+    <g class="camino__pico-pos"><path class="camino__pico" d="M-8 6 0-3l8 9"/></g>
+  </svg>
+
+  <div class="portada__texto">
+    <p class="ceja" data-hero-in data-pieza><svg class="pico" aria-hidden="true"><use href="#pico"/></svg>El punto de encuentro del packaging</p>
+    <h1 class="portada__titulo" id="titulo-portada" data-pieza>
+      <span class="linea"><span class="linea-in">Tu negocio</span></span>
+      <span class="linea"><span class="linea-in">merece un gran</span></span>
+      <span class="linea"><span class="linea-in acento">empaque.</span></span>
+    </h1>
+    <p class="portada__intro" data-hero-in data-pieza>Encuentra, compara y cotiza empaques de distintos proveedores. Todo en un solo lugar.</p>
+  </div>
+
+  <div class="portada__acciones" data-hero-in data-pieza>
+    <a class="btn btn--cta" href="#piezas" data-camino-hasta>Explorar y cotizar empaques <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+  </div>
+
+  <div class="caja" data-pieza>
+    <svg class="caja__troquel" aria-hidden="true" focusable="false">
+      <defs><mask id="m-troquel" maskUnits="userSpaceOnUse" x="-50" y="-50" width="5000" height="5000"><rect class="troq-mascara"/></mask></defs>
+      <rect class="troq" mask="url(#m-troquel)"/>
+    </svg>
+    <div class="caja__marco">
+      <picture>
+        <source media="(min-width: 700px)" srcset="img/hero-1100.webp">
+        <img data-hero-img src="img/hero-640.webp" width="1100" height="733" alt="Cajas de cartón kraft, bolsa con asas, caja con ventana y vaso con faja: empaques para negocios" fetchpriority="high">
+      </picture>
+      <div class="caja__solapas" aria-hidden="true">
+        <div class="solapa solapa--arriba"></div>
+        <div class="solapa solapa--abajo"></div>
+        <div class="solapa solapa--izq"><svg class="cinta"><rect width="100%" height="100%" fill="url(#cinta-v)"/></svg></div>
+        <div class="solapa solapa--der"><svg class="cinta"><rect width="100%" height="100%" fill="url(#cinta-v)"/></svg></div>
+        <span class="caja__corte"></span>
+      </div>
+    </div>
+    <p class="etiqueta" data-pieza><svg class="pico" aria-hidden="true"><use href="#pico"/></svg><span>Un empaque. <b>Infinitas posibilidades.</b></span></p>
+  </div>
+
+  <ul class="portada__notas" data-hero-in data-pieza>
+    <li><svg class="pico" aria-hidden="true"><use href="#pico"/></svg>Desde pequeñas cantidades</li>
+    <li><svg class="pico" aria-hidden="true"><use href="#pico"/></svg>Cotiza en segundos</li>
+  </ul>
+</section>
+<!-- ===================== FIN Portada ===================== -->
+
+<div class="controles">
+  <button type="button" class="btn-ver" data-ver-de-nuevo><svg class="ico" aria-hidden="true" style="width:18px;height:18px"><use href="#i-repetir"/></svg>Ver de nuevo</button>
+  <p data-aviso-rm hidden>Tienes activado “Reducir movimiento”: aquí ves una versión sin desplazamientos. Apágalo para ver la animación completa.</p>
+</div>
+
+<main class="hoja envoltura">
+
+  <!-- ===================== INICIO Colores ===================== -->
+  <section class="bloque" id="colores" aria-labelledby="t-colores">
+    <div class="bloque__cabeza">
+      <p class="ceja" data-reveal><svg class="pico" aria-hidden="true"><use href="#pico"/></svg>Tus colores</p>
+      <h2 class="h2" id="t-colores" data-split>El naranja de tu logo, el crema de sus letras y una tinta cálida.</h2>
+    </div>
+    <div class="proporcion" aria-hidden="true" data-reveal>
+      <span style="flex:52;background:var(--bg)"></span><span style="flex:16;background:#fff"></span><span style="flex:16;background:var(--ink)"></span><span style="flex:11;background:var(--brand)"></span><span style="flex:5;background:var(--cream)"></span>
+    </div>
+    <p class="nota" data-reveal>Así se reparten: mucho papel claro, la tinta para leer y el naranja con intención.</p>
+    <ul class="paleta">
+      <li class="color" data-reveal><span class="color__chip" style="background:#C25E11"></span><h3>Naranja AZAVI <code>#C25E11</code></h3><p>El de tu logo. La caja de la portada, los títulos grandes y las líneas de troquel.</p></li>
+      <li class="color" data-reveal><span class="color__chip" style="background:#B85910"></span><h3>Naranja botón <code>#B85910</code></h3><p>Un pasito más profundo, solo para botones: así la letra blanca se lee bien.</p></li>
+      <li class="color" data-reveal><span class="color__chip" style="background:#FEE0B0"></span><h3>Crema AZAVI <code>#FEE0B0</code></h3><p>La letra de tu logo. La cinta, las etiquetas y el texto sobre oscuro.</p></li>
+      <li class="color" data-reveal><span class="color__chip" style="background:#22160E"></span><h3>Tinta <code>#22160E</code></h3><p>Casi negro y cálido. Textos, la franja oscura y el pie de página.</p></li>
+      <li class="color" data-reveal><span class="color__chip color__chip--borde" style="background:#FBF6EE"></span><h3>Papel <code>#FBF6EE</code></h3><p>El fondo de toda la página: blanco cálido, como cartulina.</p></li>
+      <li class="color" data-reveal><span class="color__chip color__chip--borde" style="background:#FFFFFF"></span><h3>Blanco <code>#FFFFFF</code></h3><p>Tarjetas de producto, buscador y formularios.</p></li>
+      <li class="color" data-reveal><span class="color__chip color__chip--borde" style="background:#F8ECE2"></span><h3>Naranja suave <code>#F8ECE2</code></h3><p>Apoyo: fondo de íconos y filtros. Sale de tu naranja, muy aclarado.</p></li>
+      <li class="color" data-reveal><span class="color__chip" style="background:#6B5A4C"></span><h3>Café gris <code>#6B5A4C</code></h3><p>Apoyo: textos secundarios, como los párrafos de la portada.</p></li>
+    </ul>
+  </section>
+  <!-- ===================== FIN Colores ===================== -->
+
+  <!-- ===================== INICIO Letras ===================== -->
+  <section class="bloque" id="letras" aria-labelledby="t-letras">
+    <div class="bloque__cabeza">
+      <p class="ceja" data-reveal><svg class="pico" aria-hidden="true"><use href="#pico"/></svg>Tus letras</p>
+      <h2 class="h2" id="t-letras" data-split>Los títulos hablan con la misma letra de tu logo.</h2>
+    </div>
+    <div class="letras">
+      <div class="letra" data-reveal>
+        <p class="letra__nombre">Títulos · Quicksand</p>
+        <p class="letra__grande">Tu negocio merece un gran <span class="acento">empaque.</span></p>
+        <p class="letra__h2">Del primer clic a tu próximo empaque.</p>
+      </div>
+      <div class="letra" data-reveal>
+        <p class="letra__nombre">Textos · DM Sans</p>
+        <p class="letra__parrafo">Elige un empaque, personalízalo y calcula tu cotización al instante. Presenta tus productos y conecta con emprendedores que buscan lo que tú haces.</p>
+        <p class="letra__signos">¿Qué empaque necesita tu negocio? ¡Encuéntralo! Ñ á é í ó ú</p>
+      </div>
+    </div>
+  </section>
+  <!-- ===================== FIN Letras ===================== -->
+
+  <!-- ===================== INICIO Elementos ===================== -->
+  <section class="bloque" id="elementos" aria-labelledby="t-elementos">
+    <div class="bloque__cabeza">
+      <p class="ceja" data-reveal><svg class="pico" aria-hidden="true"><use href="#pico"/></svg>Lo que hace única tu página</p>
+      <h2 class="h2" id="t-elementos" data-split>Cuatro piezas que salen de tu logo y de cómo se hace una caja.</h2>
+    </div>
+    <div class="elementos">
+      <article class="elemento" data-elemento="troquel" data-reveal>
+        <div class="elemento__dibujo">
+          <svg class="dl" viewBox="0 0 240 200" aria-hidden="true">
+            <path class="dl-corte" d="M80 60V28q0-8 8-8h64q8 0 8 8v32h50l15 12v56l-15 12h-50v32q0 8-8 8H88q-8 0-8-8v-32H38q-8 0-8-8V68q0-8 8-8z"/>
+            <path class="dl-pliegue" d="M80 60h80M80 140h80M80 60v80M160 60v80M210 60v80"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Línea de troquel</h3>
+          <p>Sale de las plantillas con que se cortan las cajas. Enmarca la foto principal, separa secciones y lleva hasta el botón.</p>
+          <button type="button" class="btn-mini" data-ver-mover>Ver cómo se mueve</button>
+        </div>
+      </article>
+      <article class="elemento" data-elemento="pico" data-reveal>
+        <div class="elemento__dibujo">
+          <div class="pv-dibujo" aria-hidden="true">
+            <svg class="pv" viewBox="0 0 40 34"><path d="M5 29 20 5l15 24"/></svg>
+            <svg class="pv" viewBox="0 0 40 34"><path d="M5 5l15 24L35 5"/></svg>
+          </div>
+        </div>
+        <div>
+          <h3>Pico y valle</h3>
+          <p>Salen de la A y la V de tu logo. Marcan etiquetas, listas y pasos; el pico es la punta de flecha que señala el botón.</p>
+          <button type="button" class="btn-mini" data-ver-mover>Ver cómo se mueve</button>
+        </div>
+      </article>
+      <article class="elemento" data-elemento="acordeon" data-reveal>
+        <div class="elemento__dibujo">
+          <svg class="zz-dibujo" viewBox="0 0 100 44" aria-hidden="true">
+            <path class="zz" d="M4 34 20 10l16 24 16-24 16 24 16-24 12 18"/>
+            <circle class="zz-punto" cx="20" cy="10" r="3.5"/><circle class="zz-punto" cx="52" cy="10" r="3.5"/><circle class="zz-punto" cx="84" cy="10" r="3.5"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Acordeón</h3>
+          <p>Sale de la Z de tu logo, que es un pliegue. Une los pasos de “Así de simple” y corta el borde de la franja oscura.</p>
+          <button type="button" class="btn-mini" data-ver-mover>Ver cómo se mueve</button>
+        </div>
+      </article>
+      <article class="elemento" data-elemento="cinta" data-reveal>
+        <div class="elemento__dibujo">
+          <svg class="cinta-demo" viewBox="0 0 150 40" aria-hidden="true"><rect width="150" height="40" fill="url(#cinta-h)"/></svg>
+        </div>
+        <div>
+          <h3>Cinta AZAVI</h3>
+          <p>Tu logo hecho cinta de embalaje. Sella la caja de la portada y marca los productos destacados.</p>
+          <button type="button" class="btn-mini" data-ver-mover>Ver cómo se mueve</button>
+        </div>
+      </article>
+    </div>
+  </section>
+  <!-- ===================== FIN Elementos ===================== -->
+
+  <!-- ===================== INICIO Botón y tarjeta ===================== -->
+  <section class="bloque" id="piezas" aria-labelledby="t-piezas">
+    <div class="bloque__cabeza">
+      <p class="ceja" data-reveal><svg class="pico" aria-hidden="true"><use href="#pico"/></svg>Botón y tarjeta</p>
+      <h2 class="h2" id="t-piezas" data-split>Un solo botón principal en toda la página.</h2>
+      <p class="texto-apoyo" data-reveal>Al pasar el mouse se oscurece un poco y la flecha avanza; al tocarlo se hunde. Las tarjetas suben apenas y la foto se acerca.</p>
+    </div>
+    <div class="piezas">
+      <div class="piezas__fila" data-reveal>
+        <a class="btn btn--cta" href="#piezas">Explorar y cotizar empaques <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+        <a class="enlace" href="#piezas">Soy proveedor <svg class="ico" aria-hidden="true" style="width:18px;height:18px"><use href="#i-flecha"/></svg></a>
+      </div>
+      <div data-reveal>
+        <div class="chips" role="group" aria-label="Categorías">
+          <button type="button" class="chip" aria-pressed="true">Todos</button>
+          <button type="button" class="chip" aria-pressed="false">Para pizzas</button>
+          <button type="button" class="chip" aria-pressed="false">Para tortas</button>
+          <button type="button" class="chip" aria-pressed="false">Para postres</button>
+          <button type="button" class="chip" aria-pressed="false">Comida rápida</button>
+          <button type="button" class="chip" aria-pressed="false">Personalizados</button>
+        </div>
+        <div class="tarjetas">
+          <div data-reveal>
+            <article class="tarjeta">
+              <div class="tarjeta__foto">
+                <img src="img/producto-ventana.webp" width="480" height="480" alt="Caja blanca para torta con ventana transparente" loading="lazy">
+                <span class="cinta-etiqueta">Desde 50 unidades</span>
+                <button type="button" class="tarjeta__fav" aria-label="Guardar Caja para torta con ventana"><svg class="ico" aria-hidden="true"><use href="#i-corazon"/></svg></button>
+              </div>
+              <div class="tarjeta__info">
+                <p class="tarjeta__prov">Empaques del Sol</p>
+                <h3>Caja para torta con ventana</h3>
+                <div class="tarjeta__pie"><span class="precio">S/ 3.50 <small>c/u</small></span><button type="button" class="tarjeta__cotizar" aria-label="Cotizar Caja para torta con ventana"><svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></button></div>
+              </div>
+            </article>
+          </div>
+          <div data-reveal>
+            <article class="tarjeta">
+              <div class="tarjeta__foto">
+                <img src="img/producto-bolsa.webp" width="480" height="480" alt="Bolsa de papel kraft con asas" loading="lazy">
+                <button type="button" class="tarjeta__fav" aria-label="Guardar Bolsa kraft con asas"><svg class="ico" aria-hidden="true"><use href="#i-corazon"/></svg></button>
+              </div>
+              <div class="tarjeta__info">
+                <p class="tarjeta__prov">Forma Packaging</p>
+                <h3>Bolsa kraft con asas</h3>
+                <div class="tarjeta__pie"><span class="precio">S/ 1.20 <small>c/u</small></span><button type="button" class="tarjeta__cotizar" aria-label="Cotizar Bolsa kraft con asas"><svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg></button></div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <p class="demo">Productos y precios de demostración del prototipo actual.</p>
+      </div>
+    </div>
+  </section>
+  <!-- ===================== FIN Botón y tarjeta ===================== -->
+
+</main>
+
+<!-- ===================== INICIO Pie ===================== -->
+<footer class="pie">
+  <span class="pie__zz" aria-hidden="true"></span>
+  <div class="pie__in">
+    <svg class="logo" viewBox="0 0 912 240" role="img" aria-label="AZAVI"><use href="#l-todo"/></svg>
+    <p>Buenos empaques. Grandes oportunidades.</p>
+    <small>Muestra de dirección de arte · diciembre de 2026</small>
+  </div>
+</footer>
+<!-- ===================== FIN Pie ===================== -->
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/muestra.js?v=20261205a" defer></script>
+</body>
+</html>

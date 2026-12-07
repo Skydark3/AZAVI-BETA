@@ -1,0 +1,22 @@
+/* Páginas de cuenta real (Supabase) con la dirección de arte «Órbita»:
+   fondo oscuro con la luz naranja de la marca y una tarjeta clara para leer y escribir.
+   Las variables y los estilos de formulario vienen de app/globals.css. */
+.identity-shell{position:relative;isolation:isolate;width:min(560px,calc(100% - 32px));margin:0 auto;padding:44px 0 56px;font-size:1rem;line-height:1.6;color:var(--texto-osc)}
+.identity-shell::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(194,94,17,.32),transparent 70%),linear-gradient(rgba(254,224,176,.04) 1px,transparent 1px) 0 0/52px 52px,linear-gradient(90deg,rgba(254,224,176,.04) 1px,transparent 1px) 0 0/52px 52px,var(--noche)}
+.identity-shell>.logo{display:inline-flex;align-items:center;min-height:44px;margin-bottom:22px;color:var(--crema)}
+.identity-shell>.logo svg{height:22px;width:auto}
+.identity-card{padding:30px 28px;margin-bottom:22px;border-radius:var(--r-lg);background:var(--hueso);color:var(--tinta);border:1px solid rgba(244,129,42,.25);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.identity-card h1{margin:0 0 16px;font-family:var(--f-disp);font-stretch:78%;font-weight:850;font-size:clamp(34px,8vw,46px);line-height:.95;text-transform:uppercase;letter-spacing:-.005em;color:var(--tinta)}
+.identity-card p{font-size:1rem;color:var(--muted)}
+.identity-card p + p{margin-top:10px}
+.identity-card .field{font-size:.95rem}
+.identity-card input,.identity-card .button{font-size:1rem}
+.identity-card fieldset{border:0;margin:0;padding:0;min-width:0}
+.identity-card a{color:var(--brand-txt);font-weight:650}
+.identity-shell a:not(.logo){text-decoration:underline;text-underline-offset:3px}
+.identity-shell>a:not(.logo){display:inline-flex;align-items:center;min-height:44px;color:var(--crema)}
+.identity-card .button{margin:10px 0}
+.identity-card .notice{font-size:.95rem!important;margin-top:12px}
+.identity-shell .small-text{font-size:.875rem!important}
+.identity-shell>.small-text{color:var(--suave-osc)}
+@media(max-width:760px){.identity-shell{padding-top:28px}.identity-card{padding:22px 18px}}

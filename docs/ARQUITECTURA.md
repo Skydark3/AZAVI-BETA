@@ -12,6 +12,20 @@ No hay operaciones comerciales del servidor en Fase 1. App Router prepara el pun
 
 ## Objetivo pendiente
 
+### Incremento Fase 2A (preparado, pendiente de validación remota)
+
+`lib/supabase/browser.ts` usa `createBrowserClient`; `server.ts` crea un cliente por petición con cookies Next.js y fetch `no-store`. `proxy.ts` y `lib/supabase/proxy.ts` renuevan mediante `getClaims` en rutas `/auth/*` y `/cuenta`, propagan cookies al render y al navegador y devuelven cabeceras privadas. El catálogo demo permanece estático. Los componentes de servidor verifican `getUser` para cada acceso privado; las acciones de perfil y contraseña lo repiten antes de modificar datos.
+
+`app/auth/actions.ts` son Server Actions con protección de origen de Next.js, validación de entrada y errores sin tokens ni detalles de servicio. `AuthForm` usa estado de carga y bloqueo de envíos duplicados. `/auth/confirm` valida token hash de correo/recuperación; `/auth/callback` intercambia código PKCE. Los destinos se limitan a dos rutas internas. No se usa `getSession` como autoridad.
+
+`public.profiles` tiene identidad vinculada a `auth.users`, nombre y fechas. RLS permite solo filas propias y los grants solo `insert(id,name)` y `update(name)`; visitantes no reciben SELECT y no hay campos de administrador. `ensureProfile` crea de forma diferida tras verificar identidad, con `ON CONFLICT DO NOTHING`, normalización de metadatos y reintento al volver a `/cuenta`. No se instaló trigger de alta en Auth. La migración local no equivale a aplicación en el proyecto remoto.
+
+`PrivateSession` retira datos de la interfaz al cerrar sesión, al detectar cambio de identidad o al fallar verificación. Al reactivar la página verifica identidad y comunica el cierre a otras pestañas mediante un canal sin tokens. Esa lógica del navegador solo oculta datos; no autoriza ninguna operación del servidor.
+
+Los perfiles/carritos/solicitudes demo siguen en localStorage con sus claves originales. No autorizan la cuenta real ni se importan a Supabase. El borrado de la demo no usa las cookies Auth ni elimina usuarios reales. Las fases de proveedores, solicitudes comerciales, pagos y archivos no forman parte de 2A.
+
+### Fases posteriores
+
 Frontend Next.js + React + TypeScript. Operaciones de servidor en Next.js; PostgreSQL mediante Supabase, Supabase Auth y Supabase Storage en fases posteriores. Organización por catálogo, identidad, proveedores, solicitudes, cotizaciones y pedidos. Separar entidades comerciales de los tipos demo cuando se incorporen.
 
 ## Reglas futuras obligatorias (no implementadas)

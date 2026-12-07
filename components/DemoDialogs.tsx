@@ -124,8 +124,9 @@ function Privacy() {
         referencia se muestran temporalmente y no se conservan.
       </p>
       <p>
-        Usa datos ficticios. El sitio carga tipografías de Google Fonts; las
-        imágenes de empaques están alojadas con el sitio.
+        Usa datos ficticios. Las tipografías y las imágenes de empaques están
+        alojadas con el sitio. El botón de WhatsApp abre WhatsApp con un mensaje
+        que tú decides enviar.
       </p>
       <Action className="button primary" action="clear-data">
         Eliminar mis datos de demostración
@@ -227,6 +228,7 @@ export function DemoDialogs() {
     <dialog
       id="modal"
       ref={ref}
+      data-lenis-prevent
       aria-labelledby="demo-dialog-title"
       onKeyDown={(e) => {
         if (e.key !== "Tab") return;

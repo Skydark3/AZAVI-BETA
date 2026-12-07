@@ -29,6 +29,8 @@ export interface Filters {
   search: string;
   supplier: number | null;
   sort: string;
+  /** Precio máximo por unidad. Sin valor no filtra por precio. */
+  maxPrice?: number | null;
 }
 const normalize = (s: string) =>
   s
@@ -40,6 +42,7 @@ export function selectProducts(f: Filters, favorites: number[]) {
     (p) =>
       (f.category === "all" || p.category === f.category) &&
       (f.supplier === null || p.supplier === f.supplier) &&
+      (f.maxPrice == null || p.price <= f.maxPrice + 1e-9) &&
       (f.filter === "all" ||
         (f.filter === "kraft" && p.kraft) ||
         (f.filter === "custom" && p.custom) ||

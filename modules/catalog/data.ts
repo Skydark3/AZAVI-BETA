@@ -52,7 +52,7 @@ export const categories: Category[] = [
   {
     id: "fast",
     name: "Comida rápida",
-    img: 3,
+    img: 2,
   },
   {
     id: "custom",

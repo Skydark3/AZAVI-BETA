@@ -1,6 +1,20 @@
 # Estado actual de AZAVIPACK
 
-Actualizado: 2 de diciembre de 2026. Fuente común para Codex y Claude junto a ARQUITECTURA.md, ROADMAP.md y VALIDACION-FASE-1.md.
+Actualizado: 5 de diciembre de 2026. Fuente común para Codex y Claude junto a ARQUITECTURA.md, ROADMAP.md, VALIDACION-FASE-1.md y VALIDACION-FASE-2A.md.
+
+## Rediseño «Órbita» · migrado a la app (7 de diciembre de 2026)
+
+La dirección de arte «Órbita» (oscura, naranja del logo como luz, productos en órbita) ya está en los componentes de Next.js/React; dejó de ser una muestra HTML. Se conservan todas las funciones y pruebas. Detalle, archivos, pruebas y pendientes en [REDISENO-ORBITA.md](REDISENO-ORBITA.md). Sin commit todavía: respaldo de los archivos anteriores en `materiales/respaldo-antes-de-orbita/`.
+
+## Fase 2A · Código preparado, validación remota pendiente
+
+Clientes Supabase de navegador y servidor separados, cookies y renovación en Proxy de Next.js 16. Autenticación por correo/contraseña: registro, confirmación, acceso, recuperación/actualización, cierre de sesión y página privada `/cuenta`. Se verifica `getUser` en servidor antes de leer o modificar el perfil; no se usa el perfil demo como autorización ni se comparten clientes con sesión entre peticiones. Las respuestas de cuenta/autenticación no se cachean.
+
+Migración preparada: `supabase/migrations/202612050001_private_profiles.sql`. Probada en PostgreSQL local en memoria con dos identidades y roles normales; **no aplicada al proyecto remoto**. Creación diferida del perfil tras identidad verificada, con reintento e idempotencia y sin trigger que pueda bloquear el registro de Auth por metadatos inválidos.
+
+La comprobación remota de solo lectura devuelve Auth disponible, confirmación de correo activada y `PGRST205` para profiles. Falta aplicar la migración/configuración remota y completar los flujos reales de correo y las pruebas de dos cuentas. Fase 2A **no cerrada**. Pasos en CONFIGURACION-SUPABASE-2A.md; resultados y pendientes en VALIDACION-FASE-2A.md. El cierre de Fase 1 permanece vigente.
+
+El enlace «Cuenta real» abre la ruta protegida. «Mi cuenta» del prototipo y los registros demo conservan su comportamiento local, explícitamente identificado dentro de sus recorridos. Eliminar la demo no elimina una cuenta Supabase; no se importan automáticamente perfiles ni solicitudes demo.
 
 ## Cierre de Fase 1
 
@@ -34,7 +48,7 @@ Productos, proveedores, precios, plazos e imágenes referenciales. Favoritos, ca
 
 ## Pendiente
 
-Separación de solicitudes por proveedor en servidor, identidad y permisos, Supabase, archivos privados, cotizaciones confirmadas y versionadas, pedidos reales, notificaciones y auditoría. Las reglas futuras de ARQUITECTURA.md no están implementadas.
+Validación remota completa de Fase 2A; empresas y permisos comerciales por proveedor, separación de solicitudes en servidor, archivos privados, cotizaciones confirmadas y versionadas, pedidos reales, notificaciones y auditoría. El perfil privado de Fase 2A no implementa los permisos comerciales futuros de ARQUITECTURA.md.
 
 ## Decisiones comerciales por confirmar
 
